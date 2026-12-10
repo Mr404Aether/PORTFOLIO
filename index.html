@@ -36,25 +36,22 @@
         </nav>
 
         <div class="nav-actions">
-          <!-- Night / Light Mode Toggle -->
+          <!-- Night / Light Mode Switch -->
           <button
             type="button"
             id="theme-toggle"
             class="theme-toggle"
-            aria-label="Toggle Light and Dark Mode"
+            role="switch"
+            aria-checked="true"
+            aria-label="Toggle dark mode"
             title="Switch theme"
           >
-            <span class="theme-icon theme-icon--sun" aria-hidden="true">☀</span>
-            <span class="theme-icon theme-icon--moon" aria-hidden="true"
-              >☾</span
-            >
+            <span class="theme-toggle__track" aria-hidden="true">
+              <span class="theme-icon theme-icon--sun">☀</span>
+              <span class="theme-icon theme-icon--moon">☾</span>
+              <span class="theme-toggle__thumb"></span>
+            </span>
           </button>
-
-          <!-- Split CTA Button matching reference -->
-          <a href="#contact" class="cta-split">
-            <span class="cta-split__icon" aria-hidden="true">→</span>
-            <span class="cta-split__label">Let's Talk</span>
-          </a>
 
           <!-- Mobile Menu Button -->
           <button
@@ -193,12 +190,11 @@
           <div class="works-grid">
             <!-- PROJECT 1 -->
             <article class="work-card reveal" data-category="web">
-              <!-- PLACEHOLDER: Replace div with <img src="assets/project-1.jpg" alt="Project 1 preview" /> -->
-              <div class="work-thumb placeholder-media">
-                <span
-                  ><img src="assets/images/bahayhub.png" alt="screenshot" /><br
-                /></span>
-              </div>
+              <img
+                src="assets/images/bahayhub1.png"
+                alt="BahayHub API & Real Estate Platform screenshot"
+                class="work-thumb work-thumb--contain"
+              />
               <div class="work-body">
                 <div class="work-meta">
                   <span class="work-tag">Web / Backend</span>
@@ -234,12 +230,11 @@
 
             <!-- PROJECT 2 -->
             <article class="work-card reveal" data-category="mobile">
-              <!-- PLACEHOLDER: Replace div with <img src="assets/amazingnotes.jpg" alt="AMAZINGNOTES study app preview" class="work-thumb" /> -->
-              <div class="work-thumb placeholder-media">
-                <span
-                  ><img src="assets/images/screen.png" alt="screenshot" /><br
-                /></span>
-              </div>
+              <img
+                src="assets/images/screen.png"
+                alt="AMAZINGNOTES Study App screenshot"
+                class="work-thumb"
+              />
               <div class="work-body">
                 <div class="work-meta">
                   <span class="work-tag">Mobile App</span>

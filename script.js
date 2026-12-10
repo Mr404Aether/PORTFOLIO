@@ -6,18 +6,23 @@
   const themeToggle = document.getElementById("theme-toggle");
   const THEME_KEY = "portix-theme";
 
+  const applyTheme = (theme) => {
+    htmlEl.setAttribute("data-theme", theme);
+    themeToggle?.setAttribute("aria-checked", String(theme === "dark"));
+  };
+
   const savedTheme = localStorage.getItem(THEME_KEY);
   if (savedTheme === "light" || savedTheme === "dark") {
-    htmlEl.setAttribute("data-theme", savedTheme);
+    applyTheme(savedTheme);
   } else {
     // Default to dark to match the reference design
-    htmlEl.setAttribute("data-theme", "dark");
+    applyTheme("dark");
   }
 
   themeToggle?.addEventListener("click", () => {
     const current = htmlEl.getAttribute("data-theme");
     const next = current === "dark" ? "light" : "dark";
-    htmlEl.setAttribute("data-theme", next);
+    applyTheme(next);
     localStorage.setItem(THEME_KEY, next);
   });
 
@@ -30,7 +35,6 @@
     mobileDrawer?.classList.toggle("is-open", open);
     mobileDrawer?.setAttribute("aria-hidden", String(!open));
     menuToggle?.setAttribute("aria-expanded", String(open));
-    document.body.style.overflow = open ? "hidden" : "";
   };
 
   menuToggle?.addEventListener("click", () => {
@@ -40,6 +44,16 @@
 
   mobileLinks.forEach((link) => {
     link.addEventListener("click", () => setMenuState(false));
+  });
+
+  document.addEventListener("click", (e) => {
+    if (
+      mobileDrawer?.classList.contains("is-open") &&
+      !mobileDrawer.contains(e.target) &&
+      !menuToggle?.contains(e.target)
+    ) {
+      setMenuState(false);
+    }
   });
 
   document.addEventListener("keydown", (e) => {
