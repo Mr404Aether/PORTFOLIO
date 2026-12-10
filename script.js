@@ -29,7 +29,7 @@
   /* ================= 2. MOBILE NAVIGATION DRAWER ================= */
   const menuToggle = document.getElementById("menu-toggle");
   const mobileDrawer = document.getElementById("mobile-drawer");
-  const mobileLinks = document.querySelectorAll(".mobile-link, .mobile-cta");
+  const mobileLinks = document.querySelectorAll(".mobile-link");
 
   const setMenuState = (open) => {
     mobileDrawer?.classList.toggle("is-open", open);

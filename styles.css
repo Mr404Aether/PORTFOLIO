@@ -128,7 +128,8 @@ textarea {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 2.25rem;
+  gap: 2rem;
+  margin-left: auto;
 }
 
 .nav-link {
@@ -333,23 +334,6 @@ textarea {
   color: var(--accent);
 }
 
-.mobile-cta {
-  width: fit-content;
-  max-width: 100%;
-  margin-top: 0.25rem;
-}
-
-.mobile-cta .cta-split__icon {
-  width: clamp(24px, 6vw, 34px);
-  font-size: clamp(0.72rem, 2vw, 0.9rem);
-}
-
-.mobile-cta .cta-split__label {
-  padding: clamp(0.35rem, 1vw, 0.5rem) clamp(0.45rem, 1.6vw, 0.8rem);
-  font-size: clamp(0.6rem, 1.8vw, 0.72rem);
-  white-space: nowrap;
-}
-
 /* =========================================================
    HERO SECTION (Reference-matched composition)
    ========================================================= */
@@ -470,12 +454,7 @@ textarea {
     #000 78%,
     transparent 100%
   );
-  mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    #000 78%,
-    transparent 100%
-  );
+  mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%);
 }
 
 .hire-badge {
